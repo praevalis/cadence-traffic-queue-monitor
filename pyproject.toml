@@ -1,0 +1,57 @@
+[project]
+name = "cadence"
+version = "0.0.0"
+description = "Traffic queue estimation and monitoring from fixed intersection cameras."
+authors = [{ name = "Akshat Mishra" }]
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pre-commit>=4.7.0",
+  { include-group = "lint" },
+  { include-group = "test" },
+]
+lint = ["pyright>=1.1.414", "ruff>=0.17.6"]
+test = ["pytest>=9.2.0"]
+artifacts = ["pypdf>=7.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["research", "apps/server"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["data", "docs/bin", "tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "single"
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["research", "apps"]
+exclude = ["**/__pycache__", "**/node_modules", "data", "docs/bin", "tmp"]
+venvPath = "."
+venv = ".venv"
+reportUnnecessaryTypeIgnoreComment = "error"
+
+[tool.pytest.ini_options]
+minversion = "9.2"
+testpaths = ["research", "apps"]
+addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib"]
+markers = [
+  "unit: tests for isolated behavior without external services",
+  "integration: tests spanning components or external dependencies",
+]

@@ -1,0 +1,43 @@
+# Python environments and caches
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+
+# Python tooling and notebook caches
+.ruff_cache/
+.pytest_cache/
+.pyright/
+.ipynb_checkpoints/
+
+# Build and packaging outputs
+*.egg-info/
+build/
+dist/
+
+# Test coverage outputs
+.coverage
+coverage.xml
+htmlcov/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and generated files
+node_modules/
+.pnpm-store/
+.next/
+
+# Datasets and model artifacts
+data/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Temporary files and private working documents
+tmp/
+docs/bin/

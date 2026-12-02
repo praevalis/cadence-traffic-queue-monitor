@@ -1,0 +1,13 @@
+[project]
+name = "cadence-research"
+version = "0.0.0"
+description = "Reproducible traffic queue research, training, and offline evaluation."
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research"]

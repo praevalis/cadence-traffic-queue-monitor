@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked --all-packages ruff check --force-exclude
+        language: system
+        types_or: [python, pyi]
+
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --locked --all-packages ruff format --check --force-exclude
+        language: system
+        types_or: [python, pyi]
+
+      - id: pyright
+        name: Pyright strict
+        entry: uv run --locked --all-packages pyright
+        language: system
+        files: '(^pyproject\.toml$|\.(py|pyi)$)'
+        pass_filenames: false
